@@ -7,7 +7,7 @@ while True:
     command = input("Enter Show, update, add, complete to interact with App eg. add/comp newtask: ").lower()
     if command.startswith("add"):
         # new_task = input("Enter new task to add: ").capitalize()
-        new_task = command.split(" ")[-1].capitalize()
+        new_task = " ".join(command.split(" ")[1:]).capitalize()
         new_task += "\n"
         tasks = read_from_file(FILE_NAME)
         tasks.append(new_task)
@@ -31,7 +31,8 @@ while True:
 
     if command.startswith("update"):
         # upd_com = input("Enter a Index Number to update eg. update 1 newtask: ")
-        index, task = command.split(" ")[1:]
+        index = command.split(" ")[1]
+        task = " ".join(command.split(" ")[2:]).capitalize()
         index = int(index)
         tasks = read_from_file(FILE_NAME)
         print(f"{tasks[index-1].strip()} has been replaced" )
