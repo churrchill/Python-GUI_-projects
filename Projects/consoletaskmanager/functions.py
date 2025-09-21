@@ -1,3 +1,4 @@
+
 def read_from_file(filename):
     with open(f"{filename}", "r") as f:
         data = f.readlines()
